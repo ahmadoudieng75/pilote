@@ -1,0 +1,721 @@
+     <?php  
+
+if(isset($_GET['id'])){
+    $id=$_GET['id'];
+    
+    $res_d="SELECT * FROM eleve where id='".$id."'";
+    $exe_d=$bdd->query($res_d);
+    $row_d=$exe_d->rowCount();
+
+    if($row_d!=0){
+     $line_d=$exe_d->fetch(PDO::FETCH_ASSOC);
+     extract($line_d);
+    }
+   ?>
+
+      <div class="page-header">
+            <div class="page-block">
+                <div class="row align-items-center">
+                    <div class="col-md-12">
+                        <div class="page-header-title">
+                            <h5 class="m-b-10">Form Elements</h5>
+                        </div>
+                        <ul class="breadcrumb">
+                            <li class="breadcrumb-item"><a href="index.html"><i class="feather icon-home"></i></a></li>
+                            <li class="breadcrumb-item"><a href="#!">Form Components</a></li>
+                            <li class="breadcrumb-item"><a href="#!">Form Elements</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- [ breadcrumb ] end -->
+
+     <!-- [ stiped-table ] start -->
+<!-- details de l'eleves -->
+
+     <div class="row">
+              <div class="col-12 col-lg-8 col-xl-9">
+                <div class="card overflow-hidden radius-10">
+                  <div class="profile-cover bg-dark position-relative mb-4">
+                    <div class="user-profile-avatar shadow position-absolute top-50 start-0 translate-middle-x">
+                    <?php if($line_d['photo']!=""){ ?>
+                            <img src="./profile/eleve/<?php echo $line_d['photo']; ?>" alt="..." width="100px" height="100px">
+                            <?php }else if($line_d['photo']==""){ ?>
+                              <img src="https://via.placeholder.com/110X110/212529/fff" alt="...">
+                              <?php } ?>
+                
+                    </div>
+                  </div>
+                  <br>
+         
+                  <div class="card-body">
+                    <div class="mt-5 d-flex align-items-start justify-content-between">
+                      <div class="">
+                        <h3 class="mb-2">Information de l'élèves</h3>
+                        <p class="mb-1" style="font-size: 15px;"><strong >Nom :</strong> <?php echo $line_d['nom'] ?></p>
+                        <p class="mb-1"  style="font-size: 15px;"><strong>Prénom :</strong> <?php echo $line_d['prenom'] ?></p>
+                        <p class="mb-1"  style="font-size: 15px;"><strong>Sexe :</strong> <?php echo $line_d['sexe'] ?></p>
+                        <p class="mb-1"  style="font-size: 15px;"><strong>Date de Naissance :</strong> <?php echo $line_d['date_naiss'] ?></p>
+                        <p class="mb-1"  style="font-size: 15px;"><strong>Lieu de Naissance :</strong> <?php echo $line_d['lieu_naiss'] ?></p>
+                        <p class="mb-1"  style="font-size: 15px;"><strong>N° Matricule  :</strong>
+                        <?php 
+                           switch($line_d['classe']){
+                            case 'collèges_1': echo 'EDUCC1N'.$line_d['matricule']; break;
+                            case 'collèges_2': echo 'EDUCC2N'.$line_d['matricule']; break;
+                           }
+                           
+                        ?>
+                    </p>
+                        <p class="mb-1" style="font-size: 15px;" ><strong>Classe :</strong> <?php echo $line_d['classe'] ?></p>
+                        <p class="mb-1"  style="font-size: 15px;"><strong>Nationnalites  :</strong> <?php echo $line_d['nationnalite'] ?></p>
+
+                        <br>
+                        <br>
+                        <p class="mb-1"  style="font-size: 15px;"><strong>Nom du pére :</strong> <?php echo $line_d['nom_corres'] ?></p>
+                        <p class="mb-1"  style="font-size: 15px;"><strong>N° Téléphone du correspondant :</strong> <?php echo $line_d['numero_corres'] ?></p>
+                        <p>New York, United States</p>
+                        
+                      </div>
+                      <div class="">
+                         <a href="javascript:;" class="btn btn-dark"><ion-icon name="send-sharp"></ion-icon>Paiement de scolarites</a>   <br>
+                      
+                         <p style="text-align: center;"><strong>Année Scolaires: 2020-2021</strong></p>
+                     
+                      </div>
+                    </div>
+                  </div>
+                </div>
+               
+              </div>
+              <div class="col-12 col-lg-4 col-xl-3">
+                <div class="card radius-10" style="text-align: center;">
+                  <div class="card-body">
+                    <p class="mb-3 edit"  style="background:red;padding:5px;color:white;border-radius:5px;">Imprimer</p>
+             
+                    <p class="mb-3 profil" style="background:blue;padding:5px;color:white;border-radius:5px;">Ajouter profil</p>
+                    
+                    <p class="mb-3 info" style="background:orange;padding:5px;color:white;border-radius:5px;">Modifier des infos</p>
+                    <p class="mb-3" style="background:teal;padding:5px;color:white;border-radius:5px;">Payer Scolarites</p>
+                    <p class="mb-3" style="background:blue;padding:5px;color:white;border-radius:5px;">Notifier une Absences</p>
+                    <p class="mb-3" style="background:yellow;padding:5px;color:white;border-radius:5px;">Notes</p>
+                    <p class="mb-3" style="background:#E9967A;padding:5px;color:white;border-radius:5px;">Bulltins</p>
+                  </div>
+                </div>
+
+            
+  
+
+              </div>
+            </div><!--end row-->
+
+
+       <?php } ?>
+
+<!-- end details de l'eleves -->
+	
+  			
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!-- details de l'eleve format pdf -->
+
+						<div id="exampleModalCenter"  class="modal fade bd-example-modal-lg" tabindex="-1" role="dialog" aria-labelledby="myLargeModalLabel" aria-hidden="true">
+							<div class="modal-dialog modal-lg">
+								<div class="modal-content">
+									<div class="modal-header">
+										<h5 class="modal-title h4" id="myLargeModalLabel">Large Modal</h5>
+										<button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+									</div>
+									<div class="modal-body">
+                  <div class="pdf" style="height:500px;background:teal;">
+      <iframe src="./fonctionnalites/liste/fiche.php?id=<?php echo $id ?>" style="width: 100%;height:100%;"></iframe>
+    </div>
+									</div>
+								</div>
+							</div>
+						</div>
+						<div class="modal fade bd-example-modal-sm" tabindex="-1" role="dialog" aria-labelledby="mySmallModalLabel" aria-hidden="true">
+							<div class="modal-dialog modal-sm">
+								<div class="modal-content">
+									<div class="modal-header">
+										<h5 class="modal-title h4" id="mySmallModalLabel">Small Modal</h5>
+										<button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+									</div>
+									<div class="modal-body">
+										...
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+
+           <!-- end detail de l'eleves format pdf -->
+       
+
+<!-- ajouter une photo eleve -->
+         <?php  
+
+
+    if(isset($line_d['id'])){
+    $id_ph=$line_d['id'];
+    
+?>
+
+          <div class="card-body">
+						<div id="exampleModalPopovers" class="modal fade" tabindex="-1" role="dialog" aria-labelledby="exampleModalPopoversLabel" aria-hidden="true">
+							<div class="modal-dialog" role="document">
+								<div class="modal-content">
+               
+							    <p>
+                  <?php
+                              if(isset($error) && count($error)!=0){
+                                
+                                echo"<div class='alert alert-danger' style='background:red;color:white;' >
+                                <button type='button' class='btn-close' data-bs-dismiss='alert' aria-label='Close'>&times;</button>
+                                ";
+                                foreach($error as $errors){
+                                    echo '   '.$errors .'</br>';
+                                  
+                                }
+                                
+                                echo"</div>";
+                               
+
+                              }else if(isset($succes) && $succes!=""){
+                                  echo "<div class='alert alert-success'>
+                                  <button type='button' class='btn-close' data-bs-dismiss='alert' aria-label='Close'>&times;</button>
+                                  $succes</div>";
+                              }
+                        ?>
+                  </p>
+									<div class="modal-body">
+                  <form method="POST" enctype="multipart/form-data">
+               
+             
+							
+                              <div class="c2" style="align-items: center;justify-content:center;display:flex;">
+                              <input type="file" id="image-input" name="photo" accept="image/png, image/jpg">
+                              <label for="image-input" style="background: red;">
+                                <i class="fa fa-picture-o" aria-hidden="true" style="color: red;"></i>
+                                image principale
+                                 </i>&nbsp;
+                              </label>
+                              <div id="display-image" style="align-items: center;justify-content:center;text-align:center;border:solid 1px black;">
+                                <img src="./images/add_im.jpg" width="80%">
+                              </div>
+                              </div>
+              
+                                
+               <style>
+             
+                  
+
+#display-image .fa{
+font-size:90px;
+background: red;
+
+}
+.rek{
+display: inline-block;
+}
+#display-image{
+width:95px;
+justify-content: center;
+margin-left: 50px;
+margin-top: 10px;
+height:100px;
+
+background-position: center;
+background-size: cover;
+}
+
+  
+.fs{
+display: flex;
+width:auto;
+}
+
+ input[type="file"]{
+display: none;
+}
+
+.c2 label{
+color:white;
+height:40px;
+width:200px;
+background-color: #f5af09;
+
+font-family:"Montserrat",sans-serif;
+font-size: 15px;
+display: flex;
+justify-content: center;
+align-items: center;
+}
+
+.dd{
+display: flex;
+}
+
+
+  
+               </style>
+									
+									</div>
+									<div class="modal-footer">
+										<button type="reset" class="btn  btn-secondary" data-dismiss="modal">Annuler</button>
+										<button name="valider" class="btn  btn-primary">Enregistrer</button>
+									</div>
+                  </form>
+
+								</div>
+							</div>
+						</div>
+					</div>
+
+          <?php 
+             if(isset($_POST['valider'])){
+              $error=[];
+              $succes="";
+
+
+              $cible='./profile/eleve/';
+              $extensions=array('.jpg','.gif','.jpeg','.png','.JPG','.GIF','.JPEG','.PNG');
+      
+      
+      
+              $extension_1=strrchr($_FILES['photo']['name'],'.');
+              $nom_file_1=$_FILES['photo']['name'];
+              $taille_1=$_FILES['photo']['size'];
+              $tmp_1=$_FILES['photo']['tmp_name'];
+
+
+
+              if((strstr($nom_file_1,"."))!=""){
+                if(!in_array($extension_1,$extensions)){
+      
+             
+                   $error[]="Extensions Non autorises";
+                   
+                }
+             
+                }
+
+                if(count($error)==0){
+
+                  if(move_uploaded_file($_FILES['photo']['tmp_name'],$cible.$nom_file_1)){
+
+                  $req_up="UPDATE eleve SET photo='".$nom_file_1."' where id='".$id_ph."'";
+                  $exe_up=$bdd->query($req_up);
+                  $succes="Photo Enregistrer";
+                }
+              }
+             }
+          ?>
+          <?php } ?>
+			
+
+<!-- end ajouter photo eleves -->
+
+
+
+
+<!-- modifier info -->
+<?php
+
+if(isset($line_d['id'])){
+  $id_in=$line_d['id'];
+
+  $nom_in="";
+  $prenom_in="";
+  $sexe_in="";
+  $date_naiss_in="";
+  $lieu_naiss_in="";
+  $nation_in="";
+  $tel_in="";
+  $nom_cores_in="";
+  $mail_in="";
+  $adresse_in="";
+
+  $req_in="SELECT * FROM eleve where id='".$id_in."'";
+  $exe_in=$bdd->query($req_in);
+  $row_in=$exe_in->rowCount();
+
+  if($row_in!=0){
+    $line_in=$exe_in->fetch(PDO::FETCH_ASSOC);
+    extract($line_in);
+
+    $nom_in=$line_in['nom'];
+    $prenom_in=$line_in['prenom'];
+    $sexe_in=$line_in['sexe'];
+    $date_naiss_in=$line_in['date_naiss'];
+    $lieu_naiss_in=$line_in['lieu_naiss'];
+    $nation_in=$line_in['nationnalite'];
+    $tel_in=$line_in['numero_corres'];
+    $nom_cores_in=$line_in['nom_corres'];
+    $mail_in=$line_in['email'];
+    $adresse_in=$line_in['adresse'];
+
+  }
+  
+?>
+
+<div id="exampleModalup"  class="modal fade bd-example-modal-lg" tabindex="-1" role="dialog" aria-labelledby="myLargeModalLabel" aria-hidden="true">
+							<div class="modal-dialog modal-lg">
+								<div class="modal-content">
+									<div class="modal-header" style="background:blue;">
+										<h3 class="modal-title h4" id="myLargeModalLabel" style="color:white;">Modifiers des infos</h3>
+										<button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+									</div>
+									<div class="modal-body">
+                  <div class="card-body">
+                        <form method="POST" action="./exe/add/submit_inscription.php">
+                            <input name="annee" type="hidden" value="<?php echo $ann ?>">
+                            <div class="row">
+                                <div class="col-sm-4">
+                                    <div class="form-group">
+                                        <label class="floating-label" for="Email">Nom<strong style="color: red;">*</strong> </label>
+                                        <input type="text" value="<?php echo $nom_in ?>" name="nom" class="form-control"  >
+                                    </div>
+                                </div>
+                               
+                                <div class="col-sm-4">
+                                    <div class="form-group">
+                                        <label class="floating-label" for="password">Prenom<strong style="color: red;">*</strong></label>
+                                        <input type="text" value="<?php echo $prenom_in ?>" name="prenom" class="form-control"  placeholder="">
+                                    </div>
+                                </div>
+                                <div class="col-sm-4">
+                                <div class="form-group">
+                                        <label for="exampleFormControlSelect1">Sexe <strong style="color: red;">*</strong></label>
+                                        <select class="form-control"  name="sexe">
+                                        <option value="Masculin">Masculin</option>
+                                        <option value="Feminin">Feminin</option>
+                                        </select>
+                                    </div>
+                                </div>
+                        
+
+                                <div class="col-sm-4">
+                                <label class="floating-label" >Date de naissance<strong style="color: red;">*</strong></label>
+                                    <div class="form-group">
+                                         
+                                        <input type="date" value="<?php echo $date_naiss_in ?>" name="date_naiss" class="form-control" >
+                                    </div>
+                                </div>
+
+                                <div class="col-sm-4">
+                                <label class="floating-label" for="Text">Lieu de naissance<strong style="color: red;">*</strong></label>
+                                    <div class="form-group">
+                                     
+                                        <input type="text" value="<?php echo $lieu_naiss_in ?>" name="lieu_naiss" class="form-control" id="Text">
+                                    </div>
+                                </div>
+
+                                <div class="col-sm-4">
+                                <label class="floating-label" for="Text">Téléphone correspondant</label>
+                                    <div class="form-group">
+                            
+                                        <input type="number" value="<?php echo $tel_in ?>" name="tel" class="form-control" >
+                                    </div>
+                                </div>
+                                <div class="col-sm-4">
+                                <label class="floating-label" for="Text">Nom et Prenom du correspondant</label>
+                                    <div class="form-group">
+                            
+                                        <input type="text" value="<?php echo $nom_cores_in ?>" name="nom_corres" class="form-control" id="Text">
+                                    </div>
+                                </div>
+
+
+                             
+                              
+
+                                <div class="col-sm-4">
+                                <label class="floating-label" for="Text">Email</label>
+                                    <div class="form-group">
+                                  
+                                        <input type="email"  value="<?php echo $mail_in ?>"name="mail" class="form-control" id="Text">
+                                    </div>
+                                </div>
+
+                                
+                                
+                                <div class="col-sm-4">
+                                <label class="floating-label" for="Text">Adresse</label>
+                                    <div class="form-group">
+                                  
+                                        <input type="text" value="<?php echo $adresse_in ?>" name="adresse" class="form-control" id="Text">
+                                    </div>
+                                </div>
+                             
+                                <div class="col-sm-4">
+                                <label class="floating-label" for="Text">Nationnalites</label>
+                                    <div class="form-group">
+                                  
+                                        <input type="text" value="<?php echo $nation_in ?>" name="nation" class="form-control" id="Text">
+                                    </div>
+                                </div>
+                             
+
+                          <div class="col-sm-4">
+                                <label class="floating-label" for="Text"><strong>Autres information</strong></label>
+                              <div class="form-group">
+                             
+                                 <textarea class="form-group"></textarea>
+                              </div>
+                          </div>
+                           
+                          
+                                
+                            </div>
+                            <button class="btn  btn-primary"  type="submit">Enregistrer la modification</button>  <br>
+                          
+                            <p style="color:red;"><strong> les champs avec asterique sont obligatoires </strong></p>
+                        </form>
+                    </div>
+									</div>
+								</div>
+							</div>
+						</div>
+						<div class="modal fade bd-example-modal-sm" tabindex="-1" role="dialog" aria-labelledby="mySmallModalLabel" aria-hidden="true">
+							<div class="modal-dialog modal-sm">
+								<div class="modal-content">
+									<div class="modal-header">
+										<h5 class="modal-title h4" id="mySmallModalLabel">Small Modal</h5>
+										<button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+									</div>
+									<div class="modal-body">
+										...
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+          <?php } ?>
+<!-- end modifie info -->
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!-- yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy -->
+          <link rel="stylesheet" href="assets/css/plugins/jquery.lineProgressbar.css">
+                                <script>
+                                  const image_input = document.querySelector("#image-input");
+
+image_input.addEventListener("change", function() {
+  const reader = new FileReader();
+  reader.addEventListener("load", () => {
+    const uploaded_image = reader.result;
+    document.querySelector("#display-image").style.backgroundImage = `url(${uploaded_image})`;
+    document.querySelector("#display-image img").style.display = `none`;
+
+  });
+  reader.readAsDataURL(this.files[0]);
+});
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                                </script>
+
+            <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.1.0/jquery.min.js"></script>
+            <script>
+              $(document).ready(function(){
+	$(document).on('click', '.edit', function(){
+		var id=$(this).val();
+
+ 
+		$('#exampleModalCenter').modal('show');
+         
+
+    $tr= $(this).closest('tr');
+
+    var data= $tr.children("td").map(function() {
+       return $(this).text();
+    }).get();
+
+    console.log(data);
+
+    $('#id_up').val(data[0]);
+    $('#nom_module').val(data[1]);
+    $('#diminutif').val(data[2]);
+    $('#detail').val(data[3]);
+
+	});
+});
+            </script>
+
+
+
+<script>
+              $(document).ready(function(){
+	$(document).on('click', '.info', function(){
+		var id=$(this).val();
+
+ 
+		$('#exampleModalup').modal('show');
+         
+
+    $tr= $(this).closest('tr');
+
+    var data= $tr.children("td").map(function() {
+       return $(this).text();
+    }).get();
+
+    console.log(data);
+
+    $('#id_up').val(data[0]);
+    $('#nom_module').val(data[1]);
+    $('#diminutif').val(data[2]);
+    $('#detail').val(data[3]);
+
+	});
+});
+            </script>
+
+
+
+
+
+
+
+
+
+
+
+<script>
+              $(document).ready(function(){
+	$(document).on('click', '.profil', function(){
+		var id=$(this).val();
+
+ 
+		$('#exampleModalPopovers').modal('show');
+         
+
+    $tr= $(this).closest('tr');
+
+    var data= $tr.children("td").map(function() {
+       return $(this).text();
+    }).get();
+
+    console.log(data);
+
+    $('#id_up').val(data[0]);
+    $('#nom_module').val(data[1]);
+    $('#diminutif').val(data[2]);
+    $('#detail').val(data[3]);
+
+	});
+});
+            </script>
+
+
+<!-- yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy -->

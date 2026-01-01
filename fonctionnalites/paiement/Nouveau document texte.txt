@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+
+<?php 
+include('../../config/config.php');
+ ?>
+<html lang="en">
+    
+<head>
+        <title>Maruti Admin</title><meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<link rel="stylesheet" href="css/bootstrap.min.css" />
+		<link rel="stylesheet" href="css/bootstrap-responsive.min.css" />
+        <link rel="stylesheet" href="css/maruti-login.css" />
+        
+    </head>
+    <body>
+      
+        
+        <div id="loginbox">            
+           
+        <div class="pdf" style="height: 500px;">
+      <iframe src="../../fonctionnalites/paiement/fiche.php?id=<?php echo '4'; ?>" frameborder="1" width="100%" height="100%"></iframe>
+    </div>
+        </div>
+        
+        <script src="js/jquery.min.js"></script>  
+        <script src="js/maruti.login.js"></script> 
+        <script src="js/excanvas.min.js"></script> 
+<script src="js/jquery.min.js"></script> 
+<script src="js/jquery.ui.custom.js"></script> 
+<script src="js/bootstrap.min.js"></script> 
+<script src="js/jquery.flot.min.js"></script> 
+<script src="js/jquery.flot.resize.min.js"></script> 
+<script src="js/jquery.peity.min.js"></script> 
+<script src="js/fullcalendar.min.js"></script> 
+<script src="js/maruti.js"></script> 
+<script src="js/maruti.dashboard.js"></script> 
+<script src="js/maruti.chat.js"></script> 
+
+ 
+
+<script type="text/javascript">
+  // This function is called from the pop-up menus to transfer to
+  // a different page. Ignore if the value returned is a null string:
+  function goPage (newURL) {
+
+      // if url is empty, skip the menu dividers and reset the menu selection to default
+      if (newURL != "") {
+      
+          // if url is "-", it is this page -- reset the menu:
+          if (newURL == "-" ) {
+              resetMenu();            
+          } 
+          // else, send page to designated URL            
+          else {  
+            document.location.href = newURL;
+          }
+      }
+  }
+
+// resets the menu selection upon entry to this page:
+function resetMenu() {
+   document.gomenu.selector.selectedIndex = 2;
+}
+</script>
+
+
+
+
+    </body>
+
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<?php
+    include('../../config/config.php');
+    include('../../XPDF/fpdf.php');
+
+
+    
+
+     class myPDF extends FPDF{
+        function header(){
+              $this->image('logo.jpg',2,2);
+              $this->SetFont('Arial','B',14);
+              $this->Cell(195,5,'Facture Eleves NFE2115110013',0,0,'C');
+              $this->Ln();
+              $this->Ln();
+              $this->SetFont('Times','',12);
+              $this->Cell(286,10,'Ecoles Privees Thierno Ndiaye Barro',0,0,'C');
+              $this->Ln();
+              $this->SetFont('Times','',12);
+              $this->Cell(286,1,'Adresse. Bagdad Rue 152 12',0,0,'C');
+              $this->Ln();
+              $this->SetFont('Times','',12);
+              $this->Cell(286,10,'TEL: 44 463 35 63 / Fax: 20 254 45 54',0,0,'C');
+              $this->Ln(30);
+        }
+
+        function footer(){
+            $this->SetY(-15);
+            $this->SetFont('Arial','',8);
+            $this->Cell(0,10,'Page'.$this->PageNo().'/(nb)',0,0,'C');
+
+        }
+
+ 
+
+        function viewTable($bdd,$classe){
+            $this->SetFont('Times','',12);
+           
+            }
+             
+        }
+     
+
+
+    $pdf = new myPDF();
+    $pdf->AliasNbPages();
+     $pdf->AddPage('L','A5',0);
+     
+     $pdf->SetFont('Times','',18);
+     $pdf->Ln(-1);
+     $pdf->cell(132,6,"La presence fait etat du paiement de l'eleve:  ",0,0,'C');
+ 
+
+     $pdf->Ln(10);
+     $pdf->cell(155,6,"Inscrit en Colleges 2eme annees Cycles d'integration   ",0,0,'C');
+    
+     $pdf->Ln(10);
+
+     $pdf->cell(78,6,"Les droits compris sont:",0,0,'C');
+
+     $pdf->Ln(10);
+
+     $pdf->cell(45,6,"*MOIS PAYER",0,0,'C');
+    
+     $pdf->Ln(10);
+
+     $pdf->SetFont('Arial','B',13);
+     $pdf->cell(85,6,"montant total paye: 12000 MRU",0,0,'C');
+
+
+     $pdf->Ln();
+     $pdf->SetFont('Arial','B',9);
+     $pdf->cell(295,6,"Fait a Nouadhibou le, 15/06/2022",0,0,'C');
+     $pdf->Ln();
+     $pdf->cell(295,6,"La direction",0,0,'C');
+   
+
+     
+  
+   
+     $pdf->Output();
+
+
+?>
+
+
+
+    
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!DOCTYPE html>
+
+<?php 
+include('../../config/config.php');
+ ?>
+<html lang="en">
+    
+<head>
+        <title>Maruti Admin</title><meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<link rel="stylesheet" href="css/bootstrap.min.css" />
+		<link rel="stylesheet" href="css/bootstrap-responsive.min.css" />
+        <link rel="stylesheet" href="css/maruti-login.css" />
+        
+    </head>
+    <body>
+      
+        
+        <div id="loginbox">            
+           
+        <div class="pdf" style="height: 500px;">
+      <iframe src="../../fonctionnalites/paiement/fiche.php?id=<?php echo '4'; ?>" frameborder="1" width="100%" height="100%"></iframe>
+    </div>
+        </div>
+        
+        <script src="js/jquery.min.js"></script>  
+        <script src="js/maruti.login.js"></script> 
+        <script src="js/excanvas.min.js"></script> 
+<script src="js/jquery.min.js"></script> 
+<script src="js/jquery.ui.custom.js"></script> 
+<script src="js/bootstrap.min.js"></script> 
+<script src="js/jquery.flot.min.js"></script> 
+<script src="js/jquery.flot.resize.min.js"></script> 
+<script src="js/jquery.peity.min.js"></script> 
+<script src="js/fullcalendar.min.js"></script> 
+<script src="js/maruti.js"></script> 
+<script src="js/maruti.dashboard.js"></script> 
+<script src="js/maruti.chat.js"></script> 
+
+ 
+
+<script type="text/javascript">
+  // This function is called from the pop-up menus to transfer to
+  // a different page. Ignore if the value returned is a null string:
+  function goPage (newURL) {
+
+      // if url is empty, skip the menu dividers and reset the menu selection to default
+      if (newURL != "") {
+      
+          // if url is "-", it is this page -- reset the menu:
+          if (newURL == "-" ) {
+              resetMenu();            
+          } 
+          // else, send page to designated URL            
+          else {  
+            document.location.href = newURL;
+          }
+      }
+  }
+
+// resets the menu selection upon entry to this page:
+function resetMenu() {
+   document.gomenu.selector.selectedIndex = 2;
+}
+</script>
+
+
+
+
+    </body>
+
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
